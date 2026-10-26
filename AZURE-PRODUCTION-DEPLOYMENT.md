@@ -489,6 +489,19 @@ STRIPE-SECRET-KEY
 STRIPE-WEBHOOK-SECRET
 ```
 
+Configure the production Fitbit callback in both Key Vault and the Fitbit developer console with this exact value:
+
+```powershell
+$fitbitCallbackUrl = "https://$bffFqdn/api/fitbitauth/accesscode"
+az keyvault secret set `
+  --vault-name $keyVaultName `
+  --name FITBIT-AUTH-CODE-REDIRECT-URL `
+  --value $fitbitCallbackUrl `
+  --output none
+```
+
+Do not store the percent-encoded form in Key Vault. Core encodes it only when constructing the Fitbit authorization URL and sends the original URL during the token exchange.
+
 Use `Read-Host` for secret values, for example:
 
 ```powershell
